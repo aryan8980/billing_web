@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Generated Bills</h2>
+
+    {% if bills %}
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Customer Name</th>
+                <th>Phone</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bills %}
+            <tr>
+                <td>{{ (b.customer or b.Customer).name }}</td>
+                <td>{{ (b.customer or b.Customer).phone }}</td>
+                <td>
+                    <ul class="mb-0">
+                        {% for item in b['items'] %}
+                        <li>{{ item['name'] }} (x{{ item['quantity'] }}) - ₹{{ item['price'] }}</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+                <td>₹{{ "%.2f"|format(b['total_amount']) }}</td>
+                <td>{{ b['date_str'] }}</td>
+                <td>
+                    <a href="/bill/{{ b['_id'] }}" class="btn btn-sm btn-outline-primary">View Details</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-info">No bills found.</div>
+    {% endif %}
+</div>
+{% endblock %}

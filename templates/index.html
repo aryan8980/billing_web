@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="jumbotron bg-primary text-white rounded p-5 mb-4">
+        <h1 class="display-4">Welcome to Billing System</h1>
+        <p class="lead">Manage your products, customers, and generate bills efficiently with our comprehensive billing solution.</p>
+        <hr class="my-4">
+        <p>Get started by adding products or creating your first bill.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card border-primary">
+                <div class="card-body text-center">
+                    <i class="fas fa-box-open fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Products</h5>
+                    <p class="card-text">Manage your product inventory</p>
+                    <a href="/products" class="btn btn-primary">Manage Products</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <div class="card border-success">
+                <div class="card-body text-center">
+                    <i class="fas fa-receipt fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">Generate Bill</h5>
+                    <p class="card-text">Create new bills for customers</p>
+                    <a href="/billing" class="btn btn-success">Create Bill</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <div class="card border-info">
+                <div class="card-body text-center">
+                    <i class="fas fa-file-invoice-dollar fa-3x text-info mb-3"></i>
+                    <h5 class="card-title">Bills</h5>
+                    <p class="card-text">View all generated bills</p>
+                    <a href="/bills" class="btn btn-info">View Bills</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <div class="card border-warning">
+                <div class="card-body text-center">
+                    <i class="fas fa-users fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title">Customers</h5>
+                    <p class="card-text">View customer information</p>
+                    <a href="/customers" class="btn btn-warning">View Customers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Quick Start Guide</h5>
+                </div>
+                <div class="card-body">
+                    <ol>
+                        <li><strong>Add Products:</strong> Start by adding your products with prices and stock quantities.</li>
+                        <li><strong>Generate Bills:</strong> Create bills by selecting products and entering customer information.</li>
+                        <li><strong>View Reports:</strong> Check all generated bills and customer data anytime.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
